@@ -31,13 +31,21 @@ FESSES_IMAGE_PATH = os.getenv('MALFRED_FESSES_IMAGE', 'assets/fesses_mere_noel.p
 FESSES_TROLL_PATH = os.getenv('MALFRED_FESSES_TROLL_IMAGE', 'assets/fesses_final.png')
 STAFF_IDS = {584108314502234145, 173841606200262657, 111928772277600256}  # Saphi, Fae, Bady uniquement
 EMOJI_IDS = {
-    'amoureux': 1573298335266115614, 'flocon': 1573298111219109948,
-    'fume': 1573298043090899164, 'machiavelique': 1573297932361408594,
-    'moquerie': 1573298266936709150, 'mort': 1573298187677208596,
-    'riche': 1573297742925799504, 'triste': 1573297857728090203,
+    'amoureux': 1581934755295789137,
+    'flocon': 1581934786140708986,
+    'fume': 1581934586198495453,
+    'machiavelique': 1581934651134582885,
+    'moquerie': 1581934586198495453,
+    'mort': 1581934617160851627,
+    'riche': 1581934720575471768,
+    'triste': 1581934686576447598,
 }
-E = {k: f'<:malfred_{k}:{v}>' for k, v in EMOJI_IDS.items()}
-def button_emoji(key): return discord.PartialEmoji(name=f'malfred_{key}', id=EMOJI_IDS[key])
+EMOJI_NAMES = {k: f'malfred_{k}' for k in EMOJI_IDS}
+EMOJI_NAMES['moquerie'] = 'malfred_fume'
+E = {k: f'<:{EMOJI_NAMES[k]}:{v}>' for k, v in EMOJI_IDS.items()}
+def button_emoji(key):
+    return discord.PartialEmoji(name=EMOJI_NAMES[key], id=EMOJI_IDS[key])
+
 
 class MalfredCommandTree(app_commands.CommandTree):
     async def interaction_check(self, interaction: discord.Interaction) -> bool:
