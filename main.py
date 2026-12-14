@@ -837,7 +837,7 @@ async def admin_ouvrir_marche(i:discord.Interaction):
                 await salon.send(embed=image(discord.Embed(title='🕯️ LE MARCHÉ NOIR EST OUVERT !',description='Psst… marchandises douteuses, stock illimité et seulement six heures pour en profiter !',color=discord.Color.dark_purple()),'marche'),view=EntreeMarche())
             except discord.HTTPException: logging.exception('Annonce Marché Noir impossible')
 
-EVENEMENTS={5:('hotte','🎁 La Hotte des Regrets'),12:('casino','🎰 Le Casino du Lutin'),19:('tempete','❄️ La Tempête des Flocons'),24:('finale','👑 Le Dernier Coup de Malfred')}
+EVENEMENTS={5:('hotte','🎁 La Hotte des Regrets'),15:('casino','🎰 Le Casino du Lutin'),19:('tempete','❄️ La Tempête des Flocons'),24:('finale','👑 Le Dernier Coup de Malfred')}
 def evenement_actuel():
     t=now()
     if t.month!=12 or t.day not in EVENEMENTS or t.year!=2026: return None
@@ -910,7 +910,7 @@ class TestEvenementView(discord.ui.View):
 @app_commands.describe(evenement='Choisir l’événement à prévisualiser')
 @app_commands.choices(evenement=[
     app_commands.Choice(name='5 décembre — Hotte des Regrets',value='hotte'),
-    app_commands.Choice(name='12 décembre — Casino du Lutin',value='casino'),
+    app_commands.Choice(name='15 décembre — Casino du Lutin',value='casino'),
     app_commands.Choice(name='19 décembre — Tempête des Flocons',value='tempete'),
     app_commands.Choice(name='24 décembre — Dernier Coup de Malfred',value='finale'),
 ])
